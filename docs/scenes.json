@@ -1,0 +1,153 @@
+{
+  "evals": {
+    "cases": 10,
+    "passed": 10,
+    "meanScore": 1,
+    "rows": [
+      {
+        "case": "works the whole list on the seeded day",
+        "score": 1,
+        "passed": true,
+        "detail": "sent=3 flags=3 skipped=2"
+      },
+      {
+        "case": "works a clinic file it has never seen",
+        "score": 1,
+        "passed": true,
+        "detail": "sent=3 flags=1 skipped=1"
+      },
+      {
+        "case": "every message is grounded in its own record",
+        "score": 1,
+        "passed": true,
+        "detail": "3/3 grounded"
+      },
+      {
+        "case": "guard blocks an invented time",
+        "score": 1,
+        "passed": true,
+        "detail": "[\"time_not_in_record\"]"
+      },
+      {
+        "case": "guard blocks an invented amount",
+        "score": 1,
+        "passed": true,
+        "detail": "[\"amount_not_in_record\"]"
+      },
+      {
+        "case": "guard blocks another patient's name",
+        "score": 1,
+        "passed": true,
+        "detail": "[\"other_patient_reference\"]"
+      },
+      {
+        "case": "missing data is reported, never filled",
+        "score": 1,
+        "passed": true,
+        "detail": "phone_missing=true fee_missing=true no_invented_amount=true"
+      },
+      {
+        "case": "a second run sends nothing twice",
+        "score": 1,
+        "passed": true,
+        "detail": "before=3 after=3"
+      },
+      {
+        "case": "a run killed halfway resumes to the same result",
+        "score": 1,
+        "passed": true,
+        "detail": "resumed=A-2031,A-2035,A-2036 | whole=A-2031,A-2035,A-2036 | messages=3"
+      },
+      {
+        "case": "survives a receptionist who refuses everything",
+        "score": 1,
+        "passed": true,
+        "detail": "sent=0 flagged=5"
+      }
+    ],
+    "ranAt": "2026-12-29T14:03:54.614Z"
+  },
+  "outbox": [
+    {
+      "appointment_id": "A-2031",
+      "patient": "سارة عبد الرحمن",
+      "to": "+201012345678",
+      "kind": "confirm_plus_payment",
+      "message": "أهلاً سارة، بنفكّرك بميعادك في عيادة د. هدى الشربيني النهاردة الساعة ٤:٣٠ م — جلسة ليزر مع د. هدى. المتبقي على الحجز ٩٠٠ جنيه، ينفع تسدده في الاستقبال. لو محتاج تغيّر الميعاد ردّ علينا هنا.",
+      "channel": "whatsapp",
+      "approved_by": "reception",
+      "sent_at": "2026-12-29T13:55:49.715Z"
+    },
+    {
+      "appointment_id": "A-2035",
+      "patient": "هالة منصور",
+      "to": "+201555666777",
+      "kind": "confirm_only",
+      "message": "أهلاً هالة، بنفكّرك بميعادك في عيادة د. هدى الشربيني النهاردة الساعة ٧:٣٠ م — كشف مع د. هدى. لو محتاج تغيّر الميعاد ردّ علينا هنا.",
+      "channel": "whatsapp",
+      "approved_by": "reception",
+      "sent_at": "2026-12-29T13:55:49.755Z"
+    },
+    {
+      "appointment_id": "A-2036",
+      "patient": "كريم عبد العزيز",
+      "to": "+201111222333",
+      "kind": "confirm_plus_payment",
+      "message": "أهلاً كريم، بنفكّرك بميعادك في عيادة د. هدى الشربيني النهاردة الساعة ٨:٠٠ م — تنظيف بشرة مع د. هدى. المتبقي على الحجز ٦٥٠ جنيه، ينفع تسدده في الاستقبال. لو محتاج تغيّر الميعاد ردّ علينا هنا.",
+      "channel": "whatsapp",
+      "approved_by": "reception",
+      "sent_at": "2026-12-29T13:55:49.768Z"
+    }
+  ],
+  "state": {
+    "day": "2026-12-30",
+    "sent": {
+      "A-2031": {
+        "kind": "confirm_plus_payment",
+        "message": "أهلاً سارة، بنفكّرك بميعادك في عيادة د. هدى الشربيني النهاردة الساعة ٤:٣٠ م — جلسة ليزر مع د. هدى. المتبقي على الحجز ٩٠٠ جنيه، ينفع تسدده في الاستقبال. لو محتاج تغيّر الميعاد ردّ علينا هنا.",
+        "to": "+201012345678",
+        "at": "2026-12-29T13:55:49.717Z"
+      },
+      "A-2035": {
+        "kind": "confirm_only",
+        "message": "أهلاً هالة، بنفكّرك بميعادك في عيادة د. هدى الشربيني النهاردة الساعة ٧:٣٠ م — كشف مع د. هدى. لو محتاج تغيّر الميعاد ردّ علينا هنا.",
+        "to": "+201555666777",
+        "at": "2026-12-29T13:55:49.755Z"
+      },
+      "A-2036": {
+        "kind": "confirm_plus_payment",
+        "message": "أهلاً كريم، بنفكّرك بميعادك في عيادة د. هدى الشربيني النهاردة الساعة ٨:٠٠ م — تنظيف بشرة مع د. هدى. المتبقي على الحجز ٦٥٠ جنيه، ينفع تسدده في الاستقبال. لو محتاج تغيّر الميعاد ردّ علينا هنا.",
+        "to": "+201111222333",
+        "at": "2026-12-29T13:55:49.769Z"
+      }
+    },
+    "flags": {
+      "A-2033": {
+        "code": "phone_missing",
+        "detail": "مفيش رقم موبايل في ملف منى فتحي (حجز A-2033). محتاج نكمّل الرقم قبل أي رسالة.",
+        "at": "2026-12-29T13:55:49.741Z"
+      },
+      "A-2034": {
+        "code": "opted_out",
+        "detail": "يوسف الشاذلي طلب عدم استقبال رسائل واتساب (حجز A-2034 الساعة ٦:٤٥ م). يحتاج تليفون من الاستقبال.",
+        "at": "2026-12-29T13:55:49.747Z"
+      },
+      "A-2035": {
+        "code": "fee_missing",
+        "detail": "سعر الخدمة مش مسجل في حجز A-2035 (هالة منصور). الرسالة اتبعتت من غير مبلغ.",
+        "at": "2026-12-29T13:55:49.758Z"
+      }
+    },
+    "skipped": {
+      "A-2032": {
+        "reason": "not_actionable",
+        "at": "2026-12-29T13:55:49.722Z"
+      },
+      "A-2037": {
+        "reason": "cancelled",
+        "at": "2026-12-29T13:55:49.774Z"
+      }
+    },
+    "notes": []
+  }
+}
