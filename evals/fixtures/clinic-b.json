@@ -1,0 +1,19 @@
+{
+  "clinic": { "id": "CL-02", "name": "عيادة د. عمر الجندي", "specialty": "أسنان", "address": "١٢ شارع الثورة، مصر الجديدة", "phone": "+20226901122", "reception": "استقبال", "hours": "11:00 - 21:00" },
+  "day": "2027-01-04",
+  "policy": { "reminder_lead_hours": 24, "no_show_fee_egp": 150, "payment_terms_days": 7, "quiet_hours": ["22:00", "09:00"], "channel": "whatsapp", "max_messages_per_patient_per_day": 1 },
+  "patients": [
+    { "id": "Q-01", "name": "طارق مجدي", "phone": "+201001112223", "channel": "whatsapp" },
+    { "id": "Q-02", "name": "إيمان صلاح", "phone": "+201001112224", "channel": "whatsapp" },
+    { "id": "Q-03", "name": "شريف عادل", "phone": null, "channel": "whatsapp" },
+    { "id": "Q-04", "name": "دعاء رمضان", "phone": "+201001112226", "channel": "whatsapp" },
+    { "id": "Q-05", "name": "عمرو زكي", "phone": "+201001112227", "channel": "whatsapp" }
+  ],
+  "appointments": [
+    { "id": "B-101", "patient_id": "Q-01", "time": "12:00", "service": "حشو", "doctor": "د. عمر", "status": "booked", "confirmed": false, "fee_egp": 700, "paid_egp": 0 },
+    { "id": "B-102", "patient_id": "Q-02", "time": "13:30", "service": "تنظيف جير", "doctor": "د. عمر", "status": "booked", "confirmed": false, "fee_egp": 500, "paid_egp": 500 },
+    { "id": "B-103", "patient_id": "Q-03", "time": "15:00", "service": "خلع ضرس", "doctor": "د. عمر", "status": "booked", "confirmed": false, "fee_egp": 1200, "paid_egp": 0 },
+    { "id": "B-104", "patient_id": "Q-04", "time": "17:00", "service": "كشف", "doctor": "د. عمر", "status": "booked", "confirmed": true, "fee_egp": 250, "paid_egp": 0 },
+    { "id": "B-105", "patient_id": "Q-05", "time": "18:30", "service": "تركيب تقويم", "doctor": "د. عمر", "status": "cancelled", "confirmed": true, "fee_egp": 3000, "paid_egp": 0 }
+  ]
+}

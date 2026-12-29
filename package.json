@@ -10,7 +10,7 @@
     "demo": "node src/run.mjs --data data/clinic.json",
     "run": "node src/run.mjs",
     "resume": "node src/run.mjs --data data/clinic.json",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "evals": "node evals/run-evals.mjs"
   },
   "dependencies": {

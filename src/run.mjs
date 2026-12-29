@@ -8,6 +8,9 @@ const arg = (name, fallback) => {
 };
 
 const dataPath = arg("data", "data/clinic.json");
+const stateDir = arg("state-dir", ".state");
+const outboxDir = arg("outbox-dir", "outbox");
+const reportsDir = arg("reports-dir", "reports");
 const reviewerMode = arg("reviewer", "auto");
 const quiet = args.includes("--quiet");
 
@@ -21,11 +24,15 @@ console.log(`المراجع: ${reviewerMode === "cli" ? "الاستقبال (ت�
 const started = Date.now();
 const run = await runClinicAgent({
   dataPath,
+  stateDir,
+  outboxDir,
+  reportsDir,
   reviewer: createReviewer({ mode: reviewerMode }),
   log: (e) => {
     log(e);
   },
   crashAfterSends: Number(arg("crash-after", 0)),
+  hardCrash: args.includes("--crash-after"),
 });
 
 const s = run.state.get();

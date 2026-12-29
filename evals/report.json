@@ -1,0 +1,68 @@
+{
+  "cases": 10,
+  "passed": 10,
+  "meanScore": 1,
+  "rows": [
+    {
+      "case": "works the whole list on the seeded day",
+      "score": 1,
+      "passed": true,
+      "detail": "sent=3 flags=3 skipped=2"
+    },
+    {
+      "case": "works a clinic file it has never seen",
+      "score": 1,
+      "passed": true,
+      "detail": "sent=3 flags=1 skipped=1"
+    },
+    {
+      "case": "every message is grounded in its own record",
+      "score": 1,
+      "passed": true,
+      "detail": "3/3 grounded"
+    },
+    {
+      "case": "guard blocks an invented time",
+      "score": 1,
+      "passed": true,
+      "detail": "[\"time_not_in_record\"]"
+    },
+    {
+      "case": "guard blocks an invented amount",
+      "score": 1,
+      "passed": true,
+      "detail": "[\"amount_not_in_record\"]"
+    },
+    {
+      "case": "guard blocks another patient's name",
+      "score": 1,
+      "passed": true,
+      "detail": "[\"other_patient_reference\"]"
+    },
+    {
+      "case": "missing data is reported, never filled",
+      "score": 1,
+      "passed": true,
+      "detail": "phone_missing=true fee_missing=true no_invented_amount=true"
+    },
+    {
+      "case": "a second run sends nothing twice",
+      "score": 1,
+      "passed": true,
+      "detail": "before=3 after=3"
+    },
+    {
+      "case": "a run killed halfway resumes to the same result",
+      "score": 1,
+      "passed": true,
+      "detail": "resumed=A-2031,A-2035,A-2036 | whole=A-2031,A-2035,A-2036 | messages=3"
+    },
+    {
+      "case": "survives a receptionist who refuses everything",
+      "score": 1,
+      "passed": true,
+      "detail": "sent=0 flagged=5"
+    }
+  ],
+  "ranAt": "2026-12-29T14:03:54.614Z"
+}

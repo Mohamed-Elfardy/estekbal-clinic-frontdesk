@@ -22,7 +22,9 @@ export async function runClinicAgent({
   reviewer,
   log = () => {},
   crashAfterSends = 0,
+  hardCrash = false,
   model = process.env.AGENT_MODEL,
+  planner = null,
   task = TASK,
   writeReport = true,
 }) {
@@ -32,10 +34,23 @@ export async function runClinicAgent({
   const outboxFile = path.join(outboxDir, `${clinic.day}.jsonl`);
   let sends = 0;
 
+  const written = new Set();
+  if (fs.existsSync(outboxFile)) {
+    for (const line of fs.readFileSync(outboxFile, "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      try {
+        written.add(JSON.parse(line).appointment_id);
+      } catch {}
+    }
+  }
   const writeOutbox = (entry) => {
+    if (written.has(entry.appointment_id)) return; // idempotent: never two messages for one appointment
+    written.add(entry.appointment_id);
     fs.appendFileSync(outboxFile, JSON.stringify(entry) + "\n");
     sends += 1;
     if (crashAfterSends && sends >= crashAfterSends) {
+      // A real interruption: the process dies here, mid-list, with its state on disk.
+      if (hardCrash) process.exit(9);
       throw new Error("محاكاة انقطاع: العملية اتوقفت في نص الشغل");
     }
   };
@@ -43,7 +58,7 @@ export async function runClinicAgent({
   const allPatientNames = [...clinic.patients.values()].map((p) => p.name);
   const tools = createClinicTools({ clinic, state, outboxDir, allPatientNames, writeOutbox, log });
 
-  const provider = model && model !== "clinic-policy" ? createProviderFromModel(model) : createPolicyPlanner({ state, log });
+  const provider = planner ?? (model && model !== "clinic-policy" ? createProviderFromModel(model) : createPolicyPlanner({ state, log }));
 
   const spec = {
     id: "estekbal-front-desk",

@@ -43,7 +43,10 @@ export function createPolicyPlanner({ state, log = () => {} }) {
 
       // A send that a human refused, or that the guard blocked: hand it to reception.
       if (sendOut && !sendOut.sent && !sendOut.duplicate) {
-        const id = sendOut.appointment_id;
+        const id =
+          sendOut.appointment_id ??
+          named("draft_followup").at(-1)?.output?.appointment_id ??
+          named("get_appointment").at(-1)?.output?.appointment?.id;
         const code = sendOut.blocked ? "guard_blocked" : "approval_rejected";
         const detail = sendOut.blocked
           ? sendOut.violations.map((v) => v.detail).join(" | ")
@@ -54,7 +57,11 @@ export function createPolicyPlanner({ state, log = () => {} }) {
         }
       }
 
+      const persisted = state.get();
       const done = new Set([
+        ...Object.keys(persisted.sent ?? {}),
+        ...Object.keys(persisted.flags ?? {}),
+        ...Object.keys(persisted.skipped ?? {}),
         ...named("send_followup").filter((o) => o.output?.sent || o.output?.duplicate).map((o) => o.output.appointment_id),
         ...named("flag_for_reception").map((o) => o.output?.appointment_id).filter(Boolean),
         ...named("skip_appointment").map((o) => o.output?.appointment_id).filter(Boolean),
