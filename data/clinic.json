@@ -1,0 +1,38 @@
+{
+  "clinic": {
+    "id": "CL-01",
+    "name": "عيادة د. هدى الشربيني",
+    "specialty": "جلدية وتجميل",
+    "address": "٢٧ شارع عباس العقاد، مدينة نصر، القاهرة",
+    "phone": "+20223456789",
+    "reception": "استقبال العيادة",
+    "hours": "10:00 - 20:00"
+  },
+  "day": "2026-12-30",
+  "policy": {
+    "reminder_lead_hours": 24,
+    "no_show_fee_egp": 100,
+    "payment_terms_days": 7,
+    "quiet_hours": ["21:30", "09:00"],
+    "channel": "whatsapp",
+    "max_messages_per_patient_per_day": 1
+  },
+  "patients": [
+    { "id": "P-1042", "name": "سارة عبد الرحمن", "phone": "+201012345678", "channel": "whatsapp", "notes": "بتفضل الرسائل المكتوبة" },
+    { "id": "P-1057", "name": "أحمد سمير", "phone": "+201098765432", "channel": "whatsapp", "notes": "" },
+    { "id": "P-1063", "name": "منى فتحي", "phone": null, "channel": "whatsapp", "notes": "الرقم مش مسجل في الملف" },
+    { "id": "P-1071", "name": "يوسف الشاذلي", "phone": "+201234567890", "channel": "whatsapp", "notes": "", "opted_out": true, "opted_out_reason": "طلب عدم إرسال رسائل على واتساب في ١٢ ديسمبر" },
+    { "id": "P-1088", "name": "هالة منصور", "phone": "+201555666777", "channel": "whatsapp", "notes": "" },
+    { "id": "P-1092", "name": "كريم عبد العزيز", "phone": "+201111222333", "channel": "whatsapp", "notes": "" },
+    { "id": "P-1104", "name": "نادية حسين", "phone": "+201277788899", "channel": "whatsapp", "notes": "" }
+  ],
+  "appointments": [
+    { "id": "A-2031", "patient_id": "P-1042", "time": "16:30", "service": "جلسة ليزر", "doctor": "د. هدى", "status": "booked", "confirmed": false, "fee_egp": 900, "paid_egp": 0 },
+    { "id": "A-2032", "patient_id": "P-1057", "time": "17:15", "service": "كشف", "doctor": "د. هدى", "status": "booked", "confirmed": true, "fee_egp": 300, "paid_egp": 300 },
+    { "id": "A-2033", "patient_id": "P-1063", "time": "18:00", "service": "متابعة حساسية", "doctor": "د. هدى", "status": "booked", "confirmed": false, "fee_egp": 250, "paid_egp": 0 },
+    { "id": "A-2034", "patient_id": "P-1071", "time": "18:45", "service": "جلسة تقشير", "doctor": "د. هدى", "status": "booked", "confirmed": false, "fee_egp": 1200, "paid_egp": 0 },
+    { "id": "A-2035", "patient_id": "P-1088", "time": "19:30", "service": "كشف", "doctor": "د. هدى", "status": "booked", "confirmed": false, "fee_egp": null, "paid_egp": 0 },
+    { "id": "A-2036", "patient_id": "P-1092", "time": "20:00", "service": "تنظيف بشرة", "doctor": "د. هدى", "status": "booked", "confirmed": false, "fee_egp": 650, "paid_egp": 0 },
+    { "id": "A-2037", "patient_id": "P-1104", "time": "20:30", "service": "استشارة", "doctor": "د. هدى", "status": "cancelled", "confirmed": true, "fee_egp": 400, "paid_egp": 0 }
+  ]
+}

@@ -1,0 +1,37 @@
+import { runClinicAgent } from "./agent.mjs";
+import { createReviewer } from "./reviewer.mjs";
+
+const args = process.argv.slice(2);
+const arg = (name, fallback) => {
+  const i = args.indexOf(`--${name}`);
+  return i === -1 ? fallback : args[i + 1];
+};
+
+const dataPath = arg("data", "data/clinic.json");
+const reviewerMode = arg("reviewer", "auto");
+const quiet = args.includes("--quiet");
+
+const log = (event) => {
+  if (quiet) return;
+  if (event.step === "plan") console.log(`  ▸ ${event.thought}`);
+};
+
+console.log(`استقبال — قائمة ${dataPath}`);
+console.log(`المراجع: ${reviewerMode === "cli" ? "الاستقبال (تفاعلي)" : reviewerMode}`);
+const started = Date.now();
+const run = await runClinicAgent({
+  dataPath,
+  reviewer: createReviewer({ mode: reviewerMode }),
+  log: (e) => {
+    log(e);
+  },
+  crashAfterSends: Number(arg("crash-after", 0)),
+});
+
+const s = run.state.get();
+console.log("\n──────── الحصيلة ────────");
+console.log(run.result.content);
+console.log(`رسائل: ${Object.keys(s.sent).length} · محتاج تدخل: ${Object.keys(s.flags).length} · متخطي: ${Object.keys(s.skipped).length}`);
+console.log(`تقرير: ${run.reportPath}`);
+console.log(`صندوق الصادر: ${run.outboxFile}`);
+console.log(`مدة التشغيل: ${((Date.now() - started) / 1000).toFixed(1)} ثانية · trace: ${run.result.traceId ?? "بدون"}`);

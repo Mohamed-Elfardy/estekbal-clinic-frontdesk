@@ -1,0 +1,19 @@
+{
+  "name": "estekbal-clinic-frontdesk",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Arabic-first clinic front desk agent: works today's follow-up list end to end, asks a human before anything is sent, and never invents a time, a name or an amount.",
+  "license": "MIT",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "demo": "node src/run.mjs --data data/clinic.json",
+    "run": "node src/run.mjs",
+    "resume": "node src/run.mjs --data data/clinic.json",
+    "test": "node --test tests/",
+    "evals": "node evals/run-evals.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.17.0"
+  }
+}
