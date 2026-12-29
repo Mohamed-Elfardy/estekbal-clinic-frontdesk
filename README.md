@@ -101,9 +101,13 @@ Three layers, and the last one does not trust the first two:
 
 Cases 5–7 run a **tampering planner**: a model deliberately scripted to send a wrong time, an invented amount, and another patient's name. The eval fails if any of them reaches the outbox.
 
+![Eval run: 11 cases, 11 passed, mean score 1.00](docs/evals.png)
+
 Screenshots of the traces and the eval run are in `docs/`.
 
 ## 6. Quickstart
+
+**Judges, one minute:** `npm install && npm run demo` prints the whole list being worked, then `npm run evals` prints the table above. Both need Node 22.18+ and no API key. To test it on your own data, copy `data/clinic.json`, change the appointments, and run `npm run demo -- --data your-clinic.json`.
 
 ```bash
 # Node 22.18 or newer
