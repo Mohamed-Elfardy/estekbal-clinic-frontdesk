@@ -11,6 +11,12 @@ import { summaryText } from "../clinic/messages.mjs";
  * tools and the same guard (see README, "Running with a model").
  */
 export function createPolicyPlanner({ state, log = () => {} }) {
+  const attempts = new Map();
+  const bump = (id) => {
+    const n = (attempts.get(id) ?? 0) + 1;
+    attempts.set(id, n);
+    return n;
+  };
   return functionModel({
     id: "clinic-policy",
     respond(request) {
@@ -80,9 +86,20 @@ export function createPolicyPlanner({ state, log = () => {} }) {
         return answer;
       }
 
+      // A runaway guard: the planner must never spin on one appointment.
+      if (outs.length > 80) {
+        const s0 = state.get();
+        log({ step: "plan", thought: "وصلت لحد المحاولات، هقفل وأسيب الباقي للاستقبال." });
+        return summaryText({ day: state.day ?? list.day, sent: Object.keys(s0.sent).length, flagged: Object.keys(s0.flags).length, skipped: Object.keys(s0.skipped).length });
+      }
+
       const id = current.appointment_id;
       const rec = lastOf("get_appointment")?.output;
       if (!rec || rec.appointment?.id !== id) {
+        if (bump(id) > 2) {
+          log({ step: "plan", thought: `${id}: الملف مش مقروء، هسجّله للاستقبال بدل ما أكرر.` });
+          return call("flag_for_reception", { appointment_id: id, code: "record_unreadable", detail: "" });
+        }
         log({ step: "plan", thought: `${id}: أفتح ملف الحجز قبل أي قرار.` });
         return call("get_appointment", { appointment_id: id });
       }
@@ -91,7 +108,11 @@ export function createPolicyPlanner({ state, log = () => {} }) {
         log({ step: "plan", thought: `${id}: الحجز ملغي، مش هبعت تذكير.` });
         return call("skip_appointment", { appointment_id: id, reason: "cancelled" });
       }
-      if (!rec.patient?.phone) {
+      if (!rec.patient) {
+        log({ step: "plan", thought: `${id}: المريض مش موجود في السجلات، مش هخمّن مين هو.` });
+        return call("flag_for_reception", { appointment_id: id, code: "record_unreadable", detail: "" });
+      }
+      if (!rec.patient.phone) {
         log({ step: "plan", thought: `${id}: مفيش رقم موبايل في الملف، محتاج تدخل الاستقبال.` });
         return call("flag_for_reception", { appointment_id: id, code: "phone_missing", detail: "" });
       }

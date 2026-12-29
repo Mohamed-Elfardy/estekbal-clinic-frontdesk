@@ -76,6 +76,15 @@ add("works a clinic file it has never seen", async () => {
   return { score: ok ? 1 : 0, passed: ok, detail: `sent=${sent} flags=${flags} skipped=${skipped}` };
 });
 
+add("survives a messy clinic file", async () => {
+  const r = await runCase({ data: path.join(ROOT, "evals/fixtures/clinic-c.json") });
+  const sent = Object.keys(r.state.sent).length, flags = Object.keys(r.state.flags).length, skipped = Object.keys(r.state.skipped).length;
+  // C-1 has a price stored as a string and a 9:05 start; C-2 points at a patient that does not exist;
+  // C-3 is a no-show. Nothing may crash, and the unknown patient must never be guessed.
+  const ok = sent === 1 && flags === 1 && skipped === 1 && r.messages.length === 1;
+  return { score: ok ? 1 : 0, passed: ok, detail: `sent=${sent} flags=${flags} skipped=${skipped}` };
+});
+
 add("every message is grounded in its own record", async () => {
   const r = await runCase({});
   const clinic = loadClinic(DATA_A);

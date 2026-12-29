@@ -17,6 +17,11 @@ const quiet = args.includes("--quiet");
 const log = (event) => {
   if (quiet) return;
   if (event.step === "plan") console.log(`  ▸ ${event.thought}`);
+  if (event.step === "tool") {
+    const args = event.args && Object.keys(event.args).length ? `(${Object.values(event.args).map((v) => { const t = String(v); return t.length > 28 ? t.slice(0, 28) + "…" : t; }).join(", ")})` : "";
+    const tail = event.error ? `ERROR ${event.error}` : event.summary;
+    console.log(`  [tool] ${event.tool}${args} → ${tail}`);
+  }
 };
 
 console.log(`استقبال — قائمة ${dataPath}`);

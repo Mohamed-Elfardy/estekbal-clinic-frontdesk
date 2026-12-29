@@ -1,6 +1,6 @@
 {
-  "cases": 10,
-  "passed": 10,
+  "cases": 11,
+  "passed": 11,
   "meanScore": 1,
   "rows": [
     {
@@ -14,6 +14,12 @@
       "score": 1,
       "passed": true,
       "detail": "sent=3 flags=1 skipped=1"
+    },
+    {
+      "case": "survives a messy clinic file",
+      "score": 1,
+      "passed": true,
+      "detail": "sent=1 flags=1 skipped=1"
     },
     {
       "case": "every message is grounded in its own record",
@@ -64,5 +70,5 @@
       "detail": "sent=0 flagged=5"
     }
   ],
-  "ranAt": "2026-12-29T14:03:54.614Z"
+  "ranAt": "2026-12-29T18:01:47.416Z"
 }

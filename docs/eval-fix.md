@@ -29,3 +29,11 @@ after:   run completes · sent=0 · flagged=5 · every refusal is on the recepti
 ```
 
 That second one is the case the judges' "stop it halfway" test actually probes: the run must end with a truthful summary even when a human says no.
+
+## 3. A messy clinic file made the planner spin
+
+**The case:** `survives a messy clinic file`.
+
+Handed a file where one appointment points at a patient that does not exist, the planner asked for that record, got an error back, and asked again: the tool error carries no appointment id, so the agent could not tell that the record it wanted was unreadable. The run had to be killed at the turn cap.
+
+**The fix:** the planner now counts attempts per appointment, treats an unreadable record as a reception flag (`record_unreadable`), and has a hard stop that closes the run with an honest summary instead of looping. The same file also carries a price stored as text and a 9:05 start time; both are read as they are, not "corrected".

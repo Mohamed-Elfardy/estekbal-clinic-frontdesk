@@ -63,6 +63,7 @@ export function flagText(code, record) {
     opted_out: `${name} طلب عدم استقبال رسائل واتساب (حجز ${record?.appointment?.id} الساعة ${time}). يحتاج تليفون من الاستقبال.`,
     fee_missing: `سعر الخدمة مش مسجل في حجز ${record?.appointment?.id} (${name}). الرسالة اتبعتت من غير مبلغ.`,
     cancelled: `الحجز ${record?.appointment?.id} ملغي، مش هنبعت تذكير.`,
+    record_unreadable: `ملف الحجز ${record?.appointment?.id} مش مقروء أو المريض مش موجود في السجلات. محتاج مراجعة يدوية.`,
     not_actionable: `حجز ${record?.appointment?.id} مؤكد ومسدد بالكامل، مفيش متابعة مطلوبة.`,
     approval_rejected: `الاستقبال رفض إرسال رسالة حجز ${record?.appointment?.id}، اتسجل للمراجعة اليدوية.`,
     guard_blocked: `الرسالة اترفضت من حارس السجلات في حجز ${record?.appointment?.id}، محتاجة مراجعة يدوية.`,

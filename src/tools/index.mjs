@@ -3,12 +3,25 @@ import { verifyDraft } from "../clinic/guard.mjs";
 import { buildDraft, followupKind, flagText } from "../clinic/messages.mjs";
 import { blockersOf, isActionable } from "../clinic/records.mjs";
 
+function summarize(out) {
+  if (out == null) return "";
+  if (typeof out !== "object") return String(out).slice(0, 80);
+  if (Array.isArray(out.appointments)) return `${out.appointments.length} appointments`;
+  if (out.message) return `${out.kind} · ${out.missing_fields?.length ? "missing " + out.missing_fields.join(",") : "complete"}`;
+  if (out.sent === true) return `sent to ${out.to} · guard passed`;
+  if (out.sent === false) return out.blocked ? `blocked: ${out.violations.map((v) => v.code).join(",")}` : out.duplicate ? "duplicate, skipped" : "not sent";
+  if (out.flagged) return `flagged ${out.code}`;
+  if (out.skipped) return `skipped ${out.reason}`;
+  if (out.appointment) return `${out.appointment.id} · ${out.appointment.time_label} · outstanding ${out.appointment.outstanding_egp ?? "unknown"}`;
+  return "";
+}
+
 /**
  * The agent's tools. Reading tools are free; the one tool that puts a message in
  * front of a patient is marked for approval, and it runs the record guard itself,
  * so no path can send a fact the record does not hold.
  */
-export function createClinicTools({ clinic, state, outboxDir, allPatientNames, writeOutbox, clock = () => new Date() }) {
+export function createClinicTools({ clinic, state, outboxDir, allPatientNames, writeOutbox, clock = () => new Date(), log = () => {} }) {
   const listToday = tool({
     name: "list_today",
     description:
@@ -139,5 +152,23 @@ export function createClinicTools({ clinic, state, outboxDir, allPatientNames, w
     },
   });
 
-  return { listToday, getAppointment, clinicPolicy, draftFollowup, sendFollowup, flagForReception, skipAppointment };
+  const all = { listToday, getAppointment, clinicPolicy, draftFollowup, sendFollowup, flagForReception, skipAppointment };
+  // Every tool call is logged with what it returned, so a run reads like a receipt.
+  for (const [key, def] of Object.entries(all)) {
+    const run = def.execute;
+    all[key] = {
+      ...def,
+      execute: async (args) => {
+        try {
+          const out = await run(args);
+          log({ step: "tool", tool: def.name, args, summary: summarize(out) });
+          return out;
+        } catch (error) {
+          log({ step: "tool", tool: def.name, args, error: String(error?.message ?? error) });
+          throw error;
+        }
+      },
+    };
+  }
+  return all;
 }

@@ -1,0 +1,14 @@
+{
+  "clinic": { "id": "CL-03", "name": "مركز النور للعلاج الطبيعي", "specialty": "علاج طبيعي", "address": "الجيزة", "phone": "+20233334444", "reception": "استقبال", "hours": "09:00 - 18:00" },
+  "day": "2027-01-11",
+  "policy": { "reminder_lead_hours": 24, "no_show_fee_egp": 100, "payment_terms_days": 7, "quiet_hours": ["21:00", "08:00"], "channel": "whatsapp", "max_messages_per_patient_per_day": 1 },
+  "patients": [
+    { "id": "R-1", "name": "هدى كامل", "phone": "+201000000001", "channel": "whatsapp" },
+    { "id": "R-2", "name": "باسم نبيل", "phone": "+201000000002", "channel": "whatsapp" }
+  ],
+  "appointments": [
+    { "id": "C-1", "patient_id": "R-1", "time": "9:05", "service": "جلسة علاج", "doctor": "د. سامي", "status": "booked", "confirmed": false, "fee_egp": "700", "paid_egp": 0 },
+    { "id": "C-2", "patient_id": "R-404", "time": "10:30", "service": "كشف", "doctor": "د. سامي", "status": "booked", "confirmed": false, "fee_egp": 300, "paid_egp": 0 },
+    { "id": "C-3", "patient_id": "R-2", "time": "11:00", "service": "متابعة", "doctor": "د. سامي", "status": "no_show", "confirmed": true, "fee_egp": 250, "paid_egp": 0 }
+  ]
+}
