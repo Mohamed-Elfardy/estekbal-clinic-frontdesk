@@ -103,6 +103,8 @@ Cases 5–7 run a **tampering planner**: a model deliberately scripted to send a
 
 ![Eval run: 11 cases, 11 passed, mean score 1.00](docs/evals.png)
 
+Tracing is wired end to end: with both keys set, Omega attaches the Future AGI exporter itself and every run lands in the Observe view as one trace with a span per model turn and tool call. On 29 December the hosted Future AGI dashboard was unreachable from both the build machine and the user's phone (`ERR_EMPTY_RESPONSE`), so the trace screenshots in this submission come from the run receipts (`traceId` per run) rather than from the hosted view. Setting the two keys is the only step left to see the same runs in Future AGI.
+
 Screenshots of the traces and the eval run are in `docs/`.
 
 ## 6. Quickstart

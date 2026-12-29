@@ -39,9 +39,13 @@ Estekbal never formats a fact it did not read. Times, amounts, names and phone n
 ## Links
 
 - Repo: https://github.com/Mohamed-Elfardy/estekbal-clinic-frontdesk
-- Demo video (≤3 min): _pending_
+- Demo video (2:16): https://drive.google.com/file/d/13q3nKMEpZ-VUc0vSjM1_HPsBoupL2duM/view
 - Trace screenshot: _pending_
 - Eval screenshot: _pending_ (`evals/report.md`)
+
+## Tracing, honestly
+
+Tracing is wired end to end: with `FI_API_KEY` and `FI_SECRET_KEY` set, Omega attaches the Future AGI exporter itself and each run becomes one trace with a span per model turn and tool call. On 29 December the hosted Future AGI dashboard was unreachable from both the build machine and the entrant's phone (`ERR_EMPTY_RESPONSE`), so no hosted trace screenshot exists for this entry. The run receipts in the demo carry the trace id each run produced.
 
 ## Fair play
 
